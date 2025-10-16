@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Email Intelligence System - UI Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@heroicons/react@2.0.18/24/outline/index.js" type="module"></script>
+    <style>
+        .chart-placeholder {
+            background: linear-gradient(45deg, #f3f4f6 25%, transparent 25%), 
+                        linear-gradient(-45deg, #f3f4f6 25%, transparent 25%), 
+                        linear-gradient(45deg, transparent 75%, #f3f4f6 75%), 
+                        linear-gradient(-45deg, transparent 75%, #f3f4f6 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation Sidebar -->
+    <div class="fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg">
+        <div class="flex h-full flex-col">
+            <!-- Logo -->
+            <div class="flex h-16 items-center justify-center border-b border-gray-200">
+                <h1 class="text-xl font-bold text-gray-900">📧 Email Intelligence</h1>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="flex-1 space-y-1 px-4 py-6">
+                <a href="#" class="bg-blue-100 text-blue-900 group flex items-center rounded-md px-2 py-2 text-sm font-medium">
+                    <span class="mr-3">🏠</span> Dashboard
+                </a>
+                <a href="#" class="text-gray-600 hover:bg-gray-50 hover:text-gray-900 group flex items-center rounded-md px-2 py-2 text-sm font-medium">
+                    <span class="mr-3">📧</span> Emails
+                </a>
+                <a href="#" class="text-gray-600 hover:bg-gray-50 hover:text-gray-900 group flex items-center rounded-md px-2 py-2 text-sm font-medium">
+                    <span class="mr-3">📊</span> Daily Digest
+                </a>
+                <a href="#" class="text-gray-600 hover:bg-gray-50 hover:text-gray-900 group flex items-center rounded-md px-2 py-2 text-sm font-medium">
+                    <span class="mr-3">⚙️</span> Settings
+                </a>
+            </nav>
+            
+            <!-- User Info -->
+            <div class="border-t border-gray-200 p-4">
+                <div class="flex items-center">
+                    <div class="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center">
+                        <span class="text-sm font-medium text-white">D</span>
+                    </div>
+                    <div class="ml-3 flex-1">
+                        <p class="text-sm font-medium text-gray-700">Demo User</p>
+                        <p class="text-xs text-gray-500">demo@example.com</p>
+                    </div>
+                    <button class="ml-3 text-gray-400 hover:text-gray-500">🚪</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="pl-64">
+        <main class="py-6">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                
+                <!-- Header -->
+                <div class="mb-6">
+                    <h1 class="text-2xl font-bold text-gray-900">Dashboard</h1>
+                    <p class="mt-1 text-sm text-gray-500">Overview of your email intelligence system</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-6">
+                    <div class="bg-white overflow-hidden shadow rounded-lg">
+                        <div class="p-5">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0">
+                                    <span class="text-2xl">📧</span>
+                                </div>
+                                <div class="ml-5 w-0 flex-1">
+                                    <dl>
+                                        <dt class="text-sm font-medium text-gray-500 truncate">Total Emails</dt>
+                                        <dd class="text-lg font-medium text-gray-900">245</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white overflow-hidden shadow rounded-lg">
+                        <div class="p-5">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0">
+                                    <span class="text-2xl">👁️</span>
+                                </div>
+                                <div class="ml-5 w-0 flex-1">
+                                    <dl>
+                                        <dt class="text-sm font-medium text-gray-500 truncate">Unread Emails</dt>
+                                        <dd class="text-lg font-medium text-gray-900">12</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white overflow-hidden shadow rounded-lg">
+                        <div class="p-5">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0">
+                                    <span class="text-2xl">⚠️</span>
+                                </div>
+                                <div class="ml-5 w-0 flex-1">
+                                    <dl>
+                                        <dt class="text-sm font-medium text-gray-500 truncate">High Priority</dt>
+                                        <dd class="text-lg font-medium text-gray-900">3</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white overflow-hidden shadow rounded-lg">
+                        <div class="p-5">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0">
+                                    <span class="text-2xl">📊</span>
+                                </div>
+                                <div class="ml-5 w-0 flex-1">
+                                    <dl>
+                                        <dt class="text-sm font-medium text-gray-500 truncate">Period (Days)</dt>
+                                        <dd class="text-lg font-medium text-gray-900">7</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-lg font-medium text-gray-900 mb-4">Email Categories</h3>
+                        <div class="chart-placeholder h-64 rounded flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">📊</div>
+                                <p class="text-gray-600">Interactive Bar Chart</p>
+                                <p class="text-sm text-gray-500">Work: 120, Personal: 85, Urgent: 25, etc.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-lg font-medium text-gray-900 mb-4">Sentiment Analysis</h3>
+                        <div class="chart-placeholder h-64 rounded flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">🥧</div>
+                                <p class="text-gray-600">Interactive Pie Chart</p>
+                                <p class="text-sm text-gray-500">Positive: 60%, Neutral: 30%, Negative: 10%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Priority Emails -->
+                <div class="bg-white shadow rounded-lg mb-6">
+                    <div class="px-4 py-5 sm:p-6">
+                        <h3 class="text-lg font-medium text-gray-900 mb-4">🔥 High Priority Emails</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">Meeting request for project review on Friday 2pm</p>
+                                    <p class="text-sm text-gray-500">From: john.doe@company.com</p>
+                                    <p class="text-xs text-gray-600 mt-1">AI Summary: Team meeting to review Q4 project deliverables and timeline.</p>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                        Priority: 0.85
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">Invoice #12345 for $2,500 due by March 15th</p>
+                                    <p class="text-sm text-gray-500">From: billing@supplier.com</p>
+                                    <p class="text-xs text-gray-600 mt-1">AI Summary: Payment due for consulting services, includes payment instructions.</p>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                        Priority: 0.92
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">Customer complaint about delayed delivery</p>
+                                    <p class="text-sm text-gray-500">From: support@customerservice.com</p>
+                                    <p class="text-xs text-gray-600 mt-1">AI Summary: Customer requesting refund or replacement for delayed order #789.</p>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                        Priority: 0.78
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Digests -->
+                <div class="bg-white shadow rounded-lg">
+                    <div class="px-4 py-5 sm:p-6">
+                        <h3 class="text-lg font-medium text-gray-900 mb-4">📈 Recent Daily Digests</h3>
+                        <div class="space-y-4">
+                            <div class="border-l-4 border-blue-400 pl-4">
+                                <div class="flex items-center justify-between">
+                                    <p class="text-sm font-medium text-gray-900">Today - March 15, 2024</p>
+                                    <span class="text-sm text-gray-500">18 emails</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mt-1">
+                                    You received 18 emails today. 3 emails require urgent attention. Most emails came from john.doe@company.com (4 emails). Peak activity was around 2:00 PM.
+                                </p>
+                            </div>
+
+                            <div class="border-l-4 border-green-400 pl-4">
+                                <div class="flex items-center justify-between">
+                                    <p class="text-sm font-medium text-gray-900">Yesterday - March 14, 2024</p>
+                                    <span class="text-sm text-gray-500">25 emails</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mt-1">
+                                    You received 25 emails yesterday. 1 email required urgent attention. Most emails were categorized as Work (15 emails). Positive sentiment dominated.
+                                </p>
+                            </div>
+
+                            <div class="border-l-4 border-yellow-400 pl-4">
+                                <div class="flex items-center justify-between">
+                                    <p class="text-sm font-medium text-gray-900">March 13, 2024</p>
+                                    <span class="text-sm text-gray-500">12 emails</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mt-1">
+                                    Light email day with 12 emails. No urgent emails. Most activity from newsletters and promotional content. 8 emails remain unread.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Action Button -->
+    <div class="fixed bottom-6 right-6">
+        <button class="bg-blue-600 hover:bg-blue-700 text-white rounded-full p-4 shadow-lg">
+            <span class="text-xl">🤖</span>
+        </button>
+    </div>
+
+</body>
+</html>
