@@ -1,52 +1,19 @@
-from crewai import Crew, Agent from typing import List import re
+Meeting Summary - Jun 03, 2026
+Test Coverage Agent Development [00:00 - 08:26]
+Two agents will be created: one for unit test coverage and another for regression test coverage. Unit test coverage reporting will be automated and integrated with PR pre-guard governance as mandatory. For regression testing, the presence of test cases for each Git story will be ensured, and if missing, a flag will be raised.
+Data Storage and Visualization [08:26 - 10:19]
+Testing data will be stored in MongoDB. Visualization will be provided to users through a UI. Future work will include developing a Defect Analysis Agent and business use case-based agents.
+Email Management and Security [10:19 - 14:55]
+Open source tools will be evaluated for personal email box management. Research is ongoing for mailbox organizer and reply preview features with Outlook and Webex integration. Technical and security evaluations of open source tools are required per security policies.
+Agent Assembly and Project Priorities [15:16 - 18:30]
+Special focus will be placed on the Mitosis project and program-specific quality agents. Project priorities need to be clarified considering team capacity and resource constraints.
 
---- Chunking logic ---
-
-def split_stored_procedure(proc_text: str, max_tokens: int = 1000) -> List[str]: """Split stored procedure into logical chunks based on BEGIN/END and DECLARE blocks.""" chunks = [] current_chunk = [] lines = proc_text.splitlines()
-
-for line in lines:
-    current_chunk.append(line)
-    if re.match(r'^\s*(BEGIN|END|DECLARE|CREATE TABLE|WITH|IF|ELSE|RETURN)', line, re.IGNORECASE):
-        if len("\n".join(current_chunk)) >= max_tokens:
-            chunks.append("\n".join(current_chunk))
-            current_chunk = []
-
-if current_chunk:
-    chunks.append("\n".join(current_chunk))
-
-return chunks
-
---- Agents ---
-
-class ChunkingAgent(Agent): def run(self, stored_procedure: str) -> List[str]: print("[ChunkingAgent] Splitting stored procedure...") return split_stored_procedure(stored_procedure)
-
-class ParserAgent(Agent): def run(self, chunk: str, current_code: str) -> str: prompt = f""" You are an expert developer. Convert the following SQL stored procedure chunk into Python code. Continue the logic from the current state of the script.
-
--- SQL Chunk: {chunk}
-
--- Current Python Code: {current_code}
-
-Return only the additional Python code (no explanation). """ from openai import OpenAI client = OpenAI() response = client.chat.completions.create( model="gpt-4", messages=[ {"role": "system", "content": "You are a Python translator for SQL stored procedures."}, {"role": "user", "content": prompt}, ] ) return current_code + "\n" + response.choices[0].message.content.strip()
-
---- Orchestrating the crew ---
-
-def convert_stored_procedure(proc_text: str) -> str: chunker = ChunkingAgent(name="ChunkingAgent", role="Splitter") parser = ParserAgent(name="ParserAgent", role="Code Generator")
-
-chunks = chunker.run(proc_text)
-final_code = ""
-
-for i, chunk in enumerate(chunks):
-    print(f"[Crew] Processing chunk {i + 1}/{len(chunks)}")
-    final_code = parser.run(chunk, final_code)
-
-return final_code
-
---- Example usage ---
-
-if name == "main": with open("stored_procedure.sql", "r") as f: proc_text = f.read()
-
-python_code = convert_stored_procedure(proc_text)
-with open("converted_code.py", "w") as f:
-    f.write(python_code)
-
-print("\n✅ Python code generation complete! See 'converted_code.py'")
+Key Action Items
+Create an agent for unit test case coverage reporting and integrate with PR pre-guard for code quality assurance 
+Implement automated flagging for regression test case logging and monitoring test case presence in Git stories 
+Collect full testing data in MongoDB and enable visualization on the UI 
+Plan initial thoughts and strategy for Defect Analysis Agent 
+Pre-screen and conduct security checks for open source email box management tools 
+Conduct technical research for Outlook and Webex integration 
+Prioritize Mitosis project and program-specific quality agents in agent development 
+Determine project priorities based on team resource status 
